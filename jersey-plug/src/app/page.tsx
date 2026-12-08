@@ -48,16 +48,19 @@ export default function ShopPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 text-white"
             style={{ background: `linear-gradient(135deg, ${COLORS.primary}, ${COLORS.primaryDark})` }}>
-            ⚽ Ghana's #1 Jersey Store
+            ⚽ Retro & Modern Jerseys · Ghana
           </div>
-          <h2 className="text-4xl sm:text-5xl font-bold mb-3 leading-tight" style={{ color: COLORS.text }}>
-            Your Plug For{' '}
+          <h1 className="text-4xl sm:text-5xl font-bold mb-3 leading-tight" style={{ color: COLORS.text }}>
+            Football Jerseys in{' '}
             <span style={{ background: `linear-gradient(135deg, ${COLORS.primary}, ${COLORS.accent})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Every Jersey
+              Ghana
             </span>
-          </h2>
-          <p className="text-lg max-w-md mx-auto" style={{ color: COLORS.textSoft }}>
-            Retro classics to modern kits. Club, country, NFL & basketball. Fast delivery across Ghana.
+          </h1>
+          <p className="text-lg max-w-2xl mx-auto" style={{ color: COLORS.textSoft }}>
+            Shop retro football jerseys, modern club shirts and national team kits at RetroGH. Find your next football shirt online, with delivery options across Ghana.
+          </p>
+          <p className="text-sm max-w-2xl mx-auto mt-3" style={{ color: COLORS.textMuted }}>
+            Looking for football shirts in Accra or elsewhere in Ghana? Explore the collection and find jerseys from clubs and countries you support.
           </p>
         </motion.div>
 
@@ -91,37 +94,3 @@ export default function ShopPage() {
                 </div>
               </div>
             ))}
-          </div>
-        )}
-
-        {/* Error */}
-        {error && !isLoading && (
-          <div className="text-center py-20">
-            <div className="text-5xl mb-4">⚠️</div>
-            <h3 className="text-lg font-bold mb-2" style={{ color: COLORS.text }}>Failed to load jerseys</h3>
-            <button onClick={() => refetch()}
-              className="text-sm font-medium px-4 py-2 rounded-xl border mt-2"
-              style={{ color: COLORS.primary, borderColor: COLORS.primary }}>Try Again</button>
-          </div>
-        )}
-
-        {!isLoading && !error && <ProductGrid products={filtered} onOrder={handleOrder} />}
-      </main>
-
-      {/* Footer */}
-      <footer className="mt-16 border-t py-8 text-center bg-white" style={{ borderColor: COLORS.border }}>
-        <p className="text-sm" style={{ color: COLORS.textMuted }}>
-          © {new Date().getFullYear()} {BUSINESS.name} · retrogh.shop ·{' '}
-          <a href={`tel:${BUSINESS.phone}`} className="font-medium hover:underline" style={{ color: COLORS.primary }}>
-            {BUSINESS.phone}
-          </a>
-        </p>
-      </footer>
-
-      <CartDrawer
-        isOpen={cartOpen} onClose={() => setCartOpen(false)}
-        selectedProduct={selectedProduct} onClearSelection={() => setSelectedProduct(null)}
-      />
-    </div>
-  );
-}
