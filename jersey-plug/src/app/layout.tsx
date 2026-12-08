@@ -6,20 +6,62 @@ import { Toaster } from 'react-hot-toast';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
+const siteUrl = 'https://retrogh.shop';
+
 export const metadata: Metadata = {
-  title: 'The Jersey Plug GH — Retro & Modern Jerseys Ghana',
-  description: 'Your plug for every jersey in Ghana. Shop retro and modern club jerseys, country kits, NFL, and basketball jerseys. Fast delivery across Ghana.',
-  keywords: 'jerseys Ghana, retro jerseys, club jerseys, country jerseys, NFL Ghana, basketball jerseys, football kits Ghana',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Football Jerseys in Ghana | The Jersey Plug GH',
+    template: '%s | The Jersey Plug GH',
+  },
+  description:
+    'Shop retro and modern football jerseys in Ghana. Explore club jerseys, national team kits, NFL and basketball jerseys, with delivery across Ghana.',
+  applicationName: 'The Jersey Plug GH',
+  keywords: [
+    'football jerseys Ghana',
+    'jersey shop Ghana',
+    'buy football jerseys Ghana',
+    'retro football jerseys Ghana',
+    'club jerseys Ghana',
+    'national team jerseys Ghana',
+    'football kits Ghana',
+    'basketball jerseys Ghana',
+    'NFL jerseys Ghana',
+  ],
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'The Jersey Plug GH',
-    description: 'Your plug for every jersey. Retro to modern. Delivered across Ghana.',
     type: 'website',
+    url: siteUrl,
+    siteName: 'The Jersey Plug GH',
+    title: 'Football Jerseys in Ghana | The Jersey Plug GH',
+    description:
+      'Shop retro and modern football jerseys, club kits and national team jerseys. Delivery across Ghana.',
+    locale: 'en_GH',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Football Jerseys in Ghana | The Jersey Plug GH',
+    description:
+      'Shop retro and modern football jerseys, club kits and national team jerseys. Delivery across Ghana.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en-GH" className={inter.variable}>
       <body className="font-sans antialiased">
         <QueryProvider>
           {children}
