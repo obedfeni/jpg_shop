@@ -6,62 +6,46 @@ import { Toaster } from 'react-hot-toast';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
-const siteUrl = 'https://retrogh.shop';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL('https://retrogh.shop'),
   title: {
-    default: 'Football Jerseys in Ghana | The Jersey Plug GH',
-    template: '%s | The Jersey Plug GH',
+    default: 'Buy Football Jerseys in Ghana | RetroGH',
+    template: '%s | RetroGH',
   },
   description:
-    'Shop retro and modern football jerseys in Ghana. Explore club jerseys, national team kits, NFL and basketball jerseys, with delivery across Ghana.',
-  applicationName: 'The Jersey Plug GH',
+    'Shop football jerseys in Ghana at RetroGH. Discover retro football shirts, modern club jerseys and national team kits. Browse online and ask about delivery across Ghana.',
+  applicationName: 'RetroGH',
   keywords: [
-    'football jerseys Ghana',
-    'jersey shop Ghana',
-    'buy football jerseys Ghana',
+    'football jerseys in Ghana',
+    'buy football jerseys in Ghana',
     'retro football jerseys Ghana',
+    'football shirts in Accra',
     'club jerseys Ghana',
     'national team jerseys Ghana',
-    'football kits Ghana',
-    'basketball jerseys Ghana',
-    'NFL jerseys Ghana',
   ],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    type: 'website',
-    url: siteUrl,
-    siteName: 'The Jersey Plug GH',
-    title: 'Football Jerseys in Ghana | The Jersey Plug GH',
+    title: 'Buy Football Jerseys in Ghana | RetroGH',
     description:
-      'Shop retro and modern football jerseys, club kits and national team jerseys. Delivery across Ghana.',
+      'Explore retro football shirts, modern club jerseys and national team kits at RetroGH. Browse online from anywhere in Ghana.',
+    url: 'https://retrogh.shop',
+    siteName: 'RetroGH',
     locale: 'en_GH',
+    type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Football Jerseys in Ghana | The Jersey Plug GH',
+    title: 'Buy Football Jerseys in Ghana | RetroGH',
     description:
-      'Shop retro and modern football jerseys, club kits and national team jerseys. Delivery across Ghana.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
+      'Explore retro football shirts, modern club jerseys and national team kits at RetroGH.',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GH" className={inter.variable}>
+    <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased">
         <QueryProvider>
           {children}
